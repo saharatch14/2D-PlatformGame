@@ -26,18 +26,18 @@ namespace WorldTime
             //_currentDay = "";
             _currentDay = Days.Mon;
             index = 0;
-            StartCoroutine(routine:AddMinute());
+            StartCoroutine(AddMinute());
         }
 
         private IEnumerator AddMinute()
         {
-            _currentTime += TimeSpan.FromMinutes(1);
+            _currentTime += TimeSpan.FromMinutes(1) * 0.5f; //0.01f reucde speed time
             //Debug.Log(_currentTime);
 
             //Debug.Log(_currentTime.TotalMinutes);
             //Debug.Log(_currentTime.Ticks);
-            Debug.Log(daygone);
-            Debug.Log(_currentDay);
+            //Debug.Log(daygone);
+            //Debug.Log(_currentDay);
             if (_currentTime.TotalMinutes >= WorldTimeConstants.MinutesInday)
             {
                 _currentTime = TimeSpan.Zero;
@@ -47,9 +47,9 @@ namespace WorldTime
                 DayChanged?.Invoke(this, _currentDay.ToString());
             }
 
-            WorldTimeChanged?.Invoke(sender:this, _currentTime);
+            WorldTimeChanged?.Invoke(this, _currentTime);
             yield return new WaitForSeconds(_minuteLength);
-            StartCoroutine(routine: AddMinute());
+            StartCoroutine(AddMinute());
         }
 
         public Days GetDay()
@@ -73,5 +73,11 @@ namespace WorldTime
         Fri = 4,
         Sat = 5,
         Sun = 6
+    }
+    public enum TimeHop
+    {
+        Morning = 0,
+        Afternoon = 1,
+        Evening = 2
     }
 }
