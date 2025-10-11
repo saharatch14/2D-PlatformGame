@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using static UnityEditor.Progress;
 
 
 namespace WorldTime
@@ -44,6 +45,34 @@ namespace WorldTime
                 s.Minute == newTime.Minutes);
 
             schedule?._action?.Invoke();
+        }
+
+        public void TimeSkip()
+        {
+            if (_schedule == null || _schedule.Count == 0)
+                return;
+
+            // Find the next schedule entry after current time
+            TimeSpan current = _worldTime.GetCurrentWorldTime();
+            var next = _schedule
+                .Select(s => new { s, time = new TimeSpan(s.Hour, s.Minute, 0) })
+                .Where(x => x.time > current)
+                .OrderBy(x => x.time)
+                .FirstOrDefault();
+
+            // If none ahead today, wrap to first schedule of next day
+            if (next == null)
+                next = _schedule
+                    .Select(s => new { s, time = new TimeSpan(s.Hour, s.Minute, 0) })
+                    .OrderBy(x => x.time)
+                    .FirstOrDefault();
+
+            if (next != null)
+            {
+                Debug.Log($"Time skipped to {next.time}");
+                _worldTime.ForceSetTime(next.time);
+                next.s._action?.Invoke();
+            }
         }
     }
 }

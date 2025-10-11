@@ -16,6 +16,7 @@ namespace WorldTime
         private Days _currentDay;
         //private string _currentDay;
         private float _minuteLength => _dayLength / 1440;
+        private float speedhoprate = 1f;
 
         private int index;
         private int daygone = 1;
@@ -31,7 +32,7 @@ namespace WorldTime
 
         private IEnumerator AddMinute()
         {
-            _currentTime += TimeSpan.FromMinutes(1) * 0.5f; //0.01f reucde speed time
+            _currentTime += TimeSpan.FromMinutes(1) * speedhoprate; //0.01f reucde speed time
             //Debug.Log(_currentTime);
 
             //Debug.Log(_currentTime.TotalMinutes);
@@ -51,6 +52,20 @@ namespace WorldTime
             yield return new WaitForSeconds(_minuteLength);
             StartCoroutine(AddMinute());
         }
+        public void ForceSetTime(TimeSpan newTime)
+        {
+            bool isNewDay = newTime < _currentTime || newTime == TimeSpan.Zero;
+
+            _currentTime = newTime;
+            WorldTimeChanged?.Invoke(this, _currentTime);
+
+            if (isNewDay)
+            {
+                _currentDay = (Days)(((int)_currentDay + 1) % 7);
+                daygone++;
+                DayChanged?.Invoke(this, _currentDay.ToString());
+            }
+        }
 
         public Days GetDay()
         {
@@ -60,6 +75,11 @@ namespace WorldTime
         public int GetDaygone()
         {
             return daygone;
+        }
+
+        public TimeSpan GetCurrentWorldTime()
+        {
+            return _currentTime;
         }
     }
 
