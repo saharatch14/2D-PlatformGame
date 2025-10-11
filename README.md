@@ -4,9 +4,11 @@ System 1: Time Hop System
 
 Time Division & Weekly Cycle work properly (time to used around 8 hour)
 
-Time Hop Triggering not do yet
+Time Hop Triggering work properly (time to used around 1-2 hour)
 
-System 2: Inventory System - will do after finish Combat System
+System 2: Inventory System - only acess quick inventory can't open backpack inventory yet
+	Quick inventory 4 hour
+	backpack inventory - not yet
 
 System 3: Combat System - will do
 
