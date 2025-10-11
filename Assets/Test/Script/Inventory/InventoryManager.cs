@@ -4,9 +4,33 @@ using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
 {
+    public GameObject InventoryMenu;
+    private bool menuActivated;
+
     public int maxStackedItems = 10;
     public InventorySlot[] inventorySlots;
     public GameObject InventoryItemPrefab;
+
+    void Start()
+    {
+        InventoryMenu.SetActive(false);
+        menuActivated = false;
+    }
+
+    void Update()
+    {
+        if (Input.GetButtonDown("Inventory") && menuActivated)
+        {
+            InventoryMenu.SetActive(false);
+            menuActivated = false;
+        }
+
+        else if (Input.GetButtonDown("Inventory") && !menuActivated)
+        {
+            InventoryMenu.SetActive(true);
+            menuActivated = true;
+        }
+    }
 
     public bool AddItem(Item item)
     {

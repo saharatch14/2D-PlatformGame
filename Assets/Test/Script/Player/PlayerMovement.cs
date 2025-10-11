@@ -16,6 +16,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Weapon")]
+    public Transform firePoint;
+    public GameObject bulletPrefab;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -37,17 +41,15 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())
         {
-            Debug.Log("Attack0");
+            Shoot();
             //anim.SetTrigger("Attack");
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && rb.velocity.y > 0f)
         {
-            Debug.Log("Attack0");
+            Shoot();
             //anim.SetTrigger("Attack");
         }
-
-        //rb.velocity = new Vector2(rb.velocity.x, 0);
 
         Flip();
     }
@@ -55,26 +57,6 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        /*float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
-        Vector2 direction = new Vector2(x, y).normalized;
-        Move(direction);
-        animate.SetFloat("Speed", Mathf.Abs(x));
-
-        if (x > 0 && !faceingRight)
-        {
-            Flip();
-        }
-        if (x < 0 && faceingRight)
-        {
-            Flip();
-        }
-
-        if (y > 0 || y < 0)
-        {
-            animate.SetFloat("Speed", Mathf.Abs(y));
-        }*/
-        //float x = Input.GetAxisRaw("Horizontal");
         rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
         animate.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
     }
@@ -83,26 +65,14 @@ public class PlayerMovement : MonoBehaviour
     {
         return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
     }
-
-    void Move(Vector2 direction)
+    void Shoot()
     {
-        Vector2 pos = transform.position;
-        pos += direction * speed * Time.deltaTime;
+        GameObject bulletP = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
+        Bullet bulletScript = bulletP.GetComponent<Bullet>();
 
-        //pos.y = Mathf.Clamp(pos.y, -7.25f, -3.25f);
-        //pos.y = Mathf.Clamp(pos.y, -2f, 0f);
-
-        transform.position = pos;
+        Vector2 direction = faceingRight ? Vector2.right : Vector2.left;
+        bulletScript.Setup(direction);
     }
-
-    /*void Flip()
-    {
-        Vector3 currentScale = gameObject.transform.localScale;
-        currentScale.x *= -1;
-        gameObject.transform.localScale = currentScale;
-
-        faceingRight = !faceingRight;
-    }*/
     private void Flip()
     {
         if (faceingRight && horizontal < 0f || !faceingRight && horizontal > 0f)
