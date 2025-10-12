@@ -17,4 +17,4 @@ System 4: Crafting System - 80% work properly (4 hour)
 
 
 
-
+Need a least 2 day to finish all.
