@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using UnityEngine;
 
@@ -65,6 +65,40 @@ namespace WorldTime
                 daygone++;
                 DayChanged?.Invoke(this, _currentDay.ToString());
             }
+        }
+
+        public void SmoothTimeSkip(TimeSpan targetTime, float duration = 2f)
+        {
+            StopAllCoroutines(); // stop the AddMinute loop temporarily
+            StartCoroutine(SmoothSkipCoroutine(targetTime, duration));
+        }
+
+        private IEnumerator SmoothSkipCoroutine(TimeSpan targetTime, float duration)
+        {
+            TimeSpan startTime = _currentTime;
+            float elapsed = 0f;
+
+            // Handle day rollover (e.g., 23:00 → 06:00 next day)
+            bool nextDay = targetTime < startTime;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+
+                double startMinutes = startTime.TotalMinutes;
+                double targetMinutes = targetTime.TotalMinutes + (nextDay ? WorldTimeConstants.MinutesInday : 0);
+                double currentMinutes = Mathf.Lerp((float)startMinutes, (float)targetMinutes, t) % WorldTimeConstants.MinutesInday;
+
+                _currentTime = TimeSpan.FromMinutes(currentMinutes);
+                WorldTimeChanged?.Invoke(this, _currentTime);
+
+                yield return null;
+            }
+
+            // Finalize
+            ForceSetTime(targetTime);
+            StartCoroutine(AddMinute()); // resume normal ticking
         }
 
         public Days GetDay()

@@ -70,7 +70,8 @@ namespace WorldTime
             if (next != null)
             {
                 Debug.Log($"Time skipped to {next.time}");
-                _worldTime.ForceSetTime(next.time);
+                //_worldTime.ForceSetTime(next.time);
+                _worldTime.SmoothTimeSkip(next.time, 2f);
                 next.s._action?.Invoke();
             }
         }

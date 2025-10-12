@@ -6,7 +6,7 @@ public class Bullet : MonoBehaviour
 {
 
     public float speed = 20f;
-    public int damage = 40;
+    public int damage = 3;
     public float maxDistance = 5f;
     public Rigidbody2D rb;
     private Vector3 startPos;
@@ -49,6 +49,7 @@ public class Bullet : MonoBehaviour
     {
         if(hitInfo.transform.gameObject.tag == "Enemy")
         {
+            damage = (int)Random.Range(3f, 5f);
             Enemy enemy = hitInfo.GetComponent<Enemy>();
             if (enemy != null)
             {

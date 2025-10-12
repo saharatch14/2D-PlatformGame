@@ -12,4 +12,14 @@ public class DemoScript : MonoBehaviour
     {
         inventoryManager.AddItem(itemsToPickup[id]);
     }
+
+    public void SelectCraft(int id)
+    {
+        inventoryManager.SetNum(id);
+    }
+
+    public void ClickCraft(int id)
+    {
+        inventoryManager.SetCraft();
+    }
 }

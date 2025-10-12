@@ -23,11 +23,15 @@ public class Item : ScriptableObject
 public enum ItemType
 {
     Wepone,
-    Heal
+    Heal,
+    Misc,
+    Structure
 }
 
 public enum ActionType
 {
     Attack,
     Use,
+    Craft,
+    Place,
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
 
-    public int health = 100;
+    public int health = 20;
     public float moveSpeed = 3f;
     public float chaseRange = 8f;
     public float attackRange = 1.5f;
